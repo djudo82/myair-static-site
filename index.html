@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAir Local Pulse</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 45%, #ffffff 100%); color: #0f172a; }
+    .container { max-width: 980px; margin: 0 auto; padding: 28px; }
+    .hero { background: linear-gradient(135deg, #0369a1, #0f766e); color: #ecfeff; padding: 26px; border-radius: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 14px; margin: 16px 0; }
+    .card { background: #fff; border: 1px solid #bae6fd; border-radius: 12px; padding: 16px; }
+    .card h3 { margin: 0 0 8px; color: #075985; }
+    button { background: #0284c7; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    code { background: #e0f2fe; color: #075985; padding: 2px 6px; border-radius: 6px; }
+    pre { background: #082f49; color: #e0f2fe; padding: 14px; border-radius: 12px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>MyAir Local Pulse</h1>
+      <p>Give every address a live environmental snapshot with air quality, radiation context, and local risk cues.</p>
+    </section>
+    <section class="grid">
+      <article class="card"><h3>Who Uses This</h3><p>Health-tech apps, smart home tools, insurance risk products, and real estate insights.</p></article>
+      <article class="card"><h3>What You Get</h3><p>Layered readings with one query model designed for map views and neighborhood scoring.</p></article>
+      <article class="card"><h3>Endpoint</h3><p><code>GET /api/readings</code></p></article>
+    </section>
+    <button id="loadBtn">Load Live Data</button>
+    <pre id="out"></pre>
+  </div>
+  <script>
+    const API_BASE_URL = "";
+    const API_PATH = "/api/readings";
+    const fallback = [{ zip: "21201", aqi: 42, pm25: 9.8, radiation_status: "normal", water_risk: "low", updated_at: "2026-01-01T00:00:00Z" }];
+    const out = document.getElementById("out");
+    out.textContent = JSON.stringify(fallback, null, 2);
+    document.getElementById("loadBtn").addEventListener("click", async () => {
+      if (!API_BASE_URL) { out.textContent = "Set API_BASE_URL first."; return; }
+      try { const r = await fetch(API_BASE_URL + API_PATH); if (!r.ok) throw new Error("HTTP " + r.status); out.textContent = JSON.stringify(await r.json(), null, 2); }
+      catch (e) { out.textContent = "Live load failed: " + e.message; }
+    });
+  </script>
+</body>
+</html>
